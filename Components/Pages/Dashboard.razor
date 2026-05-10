@@ -1,0 +1,131 @@
+﻿@page "/"
+@page "/dashboard"
+@rendermode InteractiveServer
+
+@using ihcux_racha_ai_blazor.Models
+
+<PageTitle>Dashboard</PageTitle>
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">
+        Dashboard RachaAí
+    </h2>
+
+    <div class="row mb-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <small class="text-muted">
+                        Total a Receber
+                    </small>
+
+                    <h3 class="text-success">
+                        R$ 320,00
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <small class="text-muted">
+                        Total a Pagar
+                    </small>
+
+                    <h3 class="text-danger">
+                        R$ 180,00
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <small class="text-muted">
+                        Saldo Geral
+                    </small>
+
+                    <h3 class="text-primary">
+                        R$ 140,00
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <h4 class="mb-3">
+        Grupos Ativos
+    </h4>
+
+    <input type="text"
+       class="form-control mb-4"
+       placeholder="Buscar grupo..."
+       @bind="busca"
+       @bind:event="oninput" />
+
+    <p>@busca</p>
+
+    @if (gruposFiltrados.Any())
+    {
+        @foreach (var grupo in gruposFiltrados)
+        {
+            <GrupoCard Grupo="grupo" />
+        }
+    }
+    else
+    {
+        <div class="alert alert-info">
+            Nenhum grupo encontrado.
+        </div>
+    }
+
+    <button class="btn btn-primary rounded-circle shadow"
+            style="position: fixed; bottom: 30px; right: 30px; width: 70px; height: 70px;">
+
+        +
+    </button>
+
+</div>
+
+@code {
+
+    private string busca = string.Empty;
+
+    private List<Grupo> gruposFiltrados =>
+        grupos.Where(g =>
+            g.Nome.Contains(busca, StringComparison.OrdinalIgnoreCase)
+        ).ToList();
+
+    private List<Grupo> grupos = new()
+    {
+        new Grupo
+        {
+            Nome = "Casa",
+            Categoria = "Moradia",
+            ValorPendente = 55.00m,
+            NoVermelho = true
+        },
+
+        new Grupo
+        {
+            Nome = "Churrasco",
+            Categoria = "Lazer",
+            ValorPendente = 120.00m,
+            NoVermelho = false
+        },
+
+        new Grupo
+        {
+            Nome = "Viagem",
+            Categoria = "Turismo",
+            ValorPendente = 145.00m,
+            NoVermelho = false
+        }
+    };
+
+}
