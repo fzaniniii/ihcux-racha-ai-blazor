@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ihcux-racha-ai-blazor")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e89559a0f09e20c8758cae8cc0b4a9146db2d664")]
 [assembly: System.Reflection.AssemblyProductAttribute("ihcux-racha-ai-blazor")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ihcux-racha-ai-blazor")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
